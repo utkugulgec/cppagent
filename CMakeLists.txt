@@ -9,3 +9,5 @@ add_executable(agent main.cpp
         json.hpp
         httplib.h)
 target_link_libraries(agent PRIVATE pthread)
+find_package(CURL REQUIRED)
+target_link_libraries(agent PRIVATE CURL::libcurl)

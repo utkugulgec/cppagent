@@ -10,10 +10,15 @@
 #include <string>
 #include <fstream>
 #include "json.hpp"
+#include <curl/curl.h>
 #include <iostream>
 #include <sstream>
 
 using json = nlohmann::json;
+
+
+const std::string SERVER_URL = "http://127.0.0.1:5000/ingest";
+const std::string AGENT_ID = "machine-01";
 
 struct Metrics {
     double cpu{};

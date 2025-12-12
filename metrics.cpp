@@ -81,7 +81,7 @@ double CpuMetrics::update()
     prevSoftirq = softirq;
     prevSteal = steal;
 
-    return cpu;
+    return std::round(cpu*100)/100;
 }
 
 double MemoryMetrics::update()
@@ -116,5 +116,5 @@ double MemoryMetrics::update()
     double used = memTotal - memAvailable;
     double percent = (used / memTotal) * 100.0;
 
-    return percent;
+    return std::round(percent*100)/100;
 }
